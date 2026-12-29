@@ -1,0 +1,441 @@
+
+/* === RESET Y VARIABLES === */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Incluye el padding dentro del 100% de ancho */
+    /*border: 1px solid rgb(187, 26, 26) !important;*/
+}
+
+body {
+  background-color: var(--dark-color-1000);
+  color: var(--light-color-1000);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+.logo-btn {
+  background: transparent; /* para quitar el fondo blanco/gris por defecto */
+  border: none;
+  color: inherit;          /* hereda el blanco del body */
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+:root {
+  --dark-color-500: #333333;  
+  --dark-color-700: #1f1f1f;
+  --dark-color-900: #141414;
+  --dark-color-1000: #000000;
+  --light-color-500: #626262;
+  --light-color-700: #e7e1e1dc;
+  --light-color-1000: #ffffff;  
+ }
+
+
+
+/* === ESTRUCTURA GLOBAL (LAYOUT) === */ /*(Diseño del header, main, y footer).*/
+
+/* Base (Mobile y Tablet < 1248px) */
+.content-page{
+   /*rgb(47, 255, 175); borrar solo usado para probar*/
+    width: 100%;
+    margin-inline: auto; /* Centra el bloque agregando margen igual a izquierda y derecha */
+   /* padding-inline: 1rem;*/ /* Evita que el texto toque los bordes en pantallas chicas */ 
+}
+.menu-toggle {
+    display: inline-flex; /* Se muestra por defecto */
+    color: var(--light-color-500);
+}
+
+.menu-toggle:hover{
+  color: var(--light-color-1000); 
+}
+
+
+.content-base-flex{
+    /*background-color: rgb(17, 29, 24);*/
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    padding: 0px 24px;    
+}
+
+.header{
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Asegura que quede por encima del contenido al hacer scroll */
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    /*gap:30px;*/
+    height: 64px;
+    background-color: var(--dark-color-1000);
+    border: 1px;
+    padding: 0px 32px;    
+}
+.header-item{
+    display: flex;
+    align-items: center;
+    height: 100%;       
+}
+.header nav {
+    display: none; /* El menú horizontal se oculta por defecto */
+}
+.row-nav{
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: .80em;
+}
+
+.nav-item {
+    padding: 0px 8px;
+    color: var(--light-color-1000);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.search-btn {
+    margin-left: auto;
+}
+
+/* Cuando el mouse entra al contenedor del menú, oscurece los ítems que NO tienen el mouse encima */
+.row-nav:hover .nav-item:not(:hover) {
+    color: var(--light-color-500);
+}
+
+.button-content{
+    display: none;
+}
+
+/* --- estilos para hero section ----*/
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 10px;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.hero-tag {
+    font-size: 0.85rem;
+    color: var(--light-color-700);
+}
+
+.hero-title {
+    font-size: clamp(2.9rem, 4vw, 3.2rem); /* Escala fluido según el ancho */
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--light-color-700);
+    max-width: 90%;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap; /* Si no caben en móvil, uno baja debajo del otro */
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Tarjeta derecha con imagen */
+.hero-visual {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1; /* Mantiene proporción cuadrada exacta */
+    max-height: 664px;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+
+/* --estilos para solutions-section*/
+
+.solutions-section {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 48px 0;
+}
+
+.solutions-header {
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.solutions-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.solutions-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--light-color-700);
+}
+
+.cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+
+/* === COMPONENTES === */
+
+.solution-card {
+    background-color: var(--dark-color-900);
+    border-radius: 12px;
+    overflow: hidden; /*ver-------------------------------------<<<*/
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 100%; /* No crece ni se encoge, mide el 100%, defino el ancho en los media queries usando calc*/
+    padding: 8px;
+}
+
+.card-img-box {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1; /* Ocupa todo el alto restante de la tarjeta para empujar el botón al fondo */
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.card-tagline {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--light-color-700);
+}
+
+.card-list {
+    list-style-type: disc; /* para restaurar las viñetas que quite en el reset */
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--light-color-700);
+    margin: 8px 0 24px 0;
+}
+
+.card-btn {
+    margin-top: auto; /* Clava los 3 botones abajo al mismo nivel */
+    width: 100%; 
+    text-align: center;
+}
+
+
+/* === UTILIDADES === */
+
+.right-align{
+    margin-left: auto
+}
+
+.full-height{
+    height: 100%;
+}
+
+.flex-row{
+    display: flex;
+    flex-direction: row;    
+}
+
+.dark-button{    
+    border-radius: 9999px ;
+    background-color: var(--dark-color-700);
+    border: none;
+    padding: 10px 20px;
+    color: var(--light-color-1000);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dark-button:hover {
+    background-color: var(--dark-color-500);
+}
+
+.light-button{
+    border-radius: 9999px ;
+    background-color: var(--light-color-1000);
+    padding: 10px 20px;
+    color: var(--dark-color-1000);
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.light-button:hover {
+    background-color: var(--light-color-700); /* cambio a un color un poco mas oscuro */
+}
+
+.light-color-500{
+    color: var(--light-color-500)
+}
+
+.gap-md{
+    gap:10px
+}
+
+.margin-s{
+    margin: 5px;
+}
+.margin-md{
+    margin: 10px;
+}
+
+.margin-right-s{
+    margin-right: 5px;
+}
+.margin-right-md{
+    margin-right: 10px;
+}
+  
+/*valores temporales*/
+
+.item-3{
+    background-color: rgb(100, 100, 57);
+}
+
+/* ------ estilos especificos tablet (>= 752px) --------- */
+@media (min-width: 752px) {
+    .content-base-flex{    
+        padding: 0px 32px; 
+    }
+    .button-content{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;         
+    }
+    .hero-section {
+        flex-direction: row;
+        align-items: flex-start; /* Pega la imagen arriba, dejando aire abajo si el texto es más alto */
+        height: auto; /* Deja que la altura la dicten el texto y la proporción de la imagen */
+        max-height: none;       
+    }
+
+    .hero-text,
+    .hero-visual {
+        flex: 1;
+    }
+
+    .hero-text {
+        align-self: stretch; /* Mantiene el texto estirado para que su contenido siga alineado abajo */
+        padding-bottom: 16px;
+        padding-right: 24px;
+    }
+
+    .solution-card {
+        /* 50% menos la mitad del gap de cards-grid(24px / 2 = 12px) */
+        flex: 0 0 calc(50% - 12px);
+    }
+}
+
+
+/* --------------- Escritorio (>= 1248px) --------------- */
+@media (min-width: 1248px) {
+    .header{
+       gap:30px; 
+    }
+    .menu-toggle {
+        display: none; /* Se oculta el icono de menu vertical */
+    }
+
+    .header nav {
+        display: flex; /* Aparece el menú horizontal */
+    }
+    /* Le sacamos el margen automático a la lupa para que se pegue al nav a la izquierda */
+    .search-btn {
+        margin-left: 0;
+    }
+
+    /* le pasamos el margen automático a los botones para que solo ellos se vayan a la derecha */
+    .button-content {
+        margin-left: auto;
+    }
+
+    .content-page{
+    /*rgb(47, 255, 175); borrar solo usado para probar*/
+        width: 100%;
+        max-width: 1440px; 
+        margin-inline: auto; /* Centra el bloque agregando margen igual a izquierda y derecha */
+    /* padding-inline: 1rem;*/ /* Evita que el texto toque los bordes en pantallas chicas */ 
+    }  
+
+    .hero-section {
+        flex-direction: row;
+        align-items: stretch;
+        height: 75vh;
+        max-height: 664px;
+    }
+
+    .hero-text,
+    .hero-visual {
+        flex: 1;
+    }
+
+    .hero-text {
+        padding-bottom: 16px;
+        padding-right: 24px;
+    }
+
+    .solution-card {
+        /* 33.333% menos dos tercios del gap (48px / 3 = 16px) */
+        flex: 0 0 calc(33.333% - 16px);
+    }  
+    
+}
+
+
