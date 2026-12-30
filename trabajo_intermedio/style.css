@@ -5,7 +5,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box; /* Incluye el padding dentro del 100% de ancho */
-    /*border: 1px solid rgb(187, 26, 26) !important;*/
+    /*border: 1px solid rgb(221, 115, 15)  !important; */
 }
 
 body {
@@ -42,9 +42,7 @@ ul, ol {
 
 /* === ESTRUCTURA GLOBAL (LAYOUT) === */ /*(Diseño del header, main, y footer).*/
 
-/* Base (Mobile y Tablet < 1248px) */
 .content-page{
-   /*rgb(47, 255, 175); borrar solo usado para probar*/
     width: 100%;
     margin-inline: auto; /* Centra el bloque agregando margen igual a izquierda y derecha */
    /* padding-inline: 1rem;*/ /* Evita que el texto toque los bordes en pantallas chicas */ 
@@ -64,7 +62,7 @@ ul, ol {
     display: flex;
     flex-direction: column;
     gap:20px;
-    padding: 0px 24px;    
+    padding: 0px 24px 24px;    
 }
 
 .header{
@@ -79,7 +77,7 @@ ul, ol {
     height: 64px;
     background-color: var(--dark-color-1000);
     border: 1px;
-    padding: 0px 32px;    
+    padding: 0px 24px;    
 }
 .header-item{
     display: flex;
@@ -100,7 +98,7 @@ ul, ol {
     padding: 0px 8px;
     color: var(--light-color-1000);
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition: color 0.3s ease;
 }
 
 .search-btn {
@@ -211,12 +209,52 @@ ul, ol {
 }
 
 
+/* --- estilos para  el footer --- */
+
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    font-size: 0.85rem;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.social-link {
+    color: var(--light-color-1000);
+    display: inline-flex;
+    transition: color 0.2s ease;
+}
+
+.footer-copy {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-link {   
+    color: var(--light-color-1000);
+}
+
 /* === COMPONENTES === */
 
 .solution-card {
     background-color: var(--dark-color-900);
     border-radius: 12px;
-    overflow: hidden; /*ver-------------------------------------<<<*/
     display: flex;
     flex-direction: column;
     flex: 0 0 100%; /* No crece ni se encoge, mide el 100%, defino el ancho en los media queries usando calc*/
@@ -232,7 +270,7 @@ ul, ol {
 .card-img-box img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* hace que la imagen llene ese 100% sin deformar sus píxeles, haciendo un zoom proporcional y recortando los bordes que sobren para que siempre se vea nítida y con sus proporciones reales.*/
     display: block;
 }
 
@@ -323,6 +361,9 @@ ul, ol {
 .light-color-500{
     color: var(--light-color-500)
 }
+.light-color-700{
+    color: var(--light-color-700)
+}
 
 .gap-md{
     gap:10px
@@ -342,16 +383,16 @@ ul, ol {
     margin-right: 10px;
 }
   
-/*valores temporales*/
 
-.item-3{
-    background-color: rgb(100, 100, 57);
-}
+
 
 /* ------ estilos especificos tablet (>= 752px) --------- */
 @media (min-width: 752px) {
+    .header{    
+        padding: 0px 32px;    
+    }
     .content-base-flex{    
-        padding: 0px 32px; 
+        padding: 0px 32px 32px; 
     }
     .button-content{
         display: flex;
@@ -381,6 +422,24 @@ ul, ol {
         /* 50% menos la mitad del gap de cards-grid(24px / 2 = 12px) */
         flex: 0 0 calc(50% - 12px);
     }
+
+    /*--ajustes del footer--*/
+    .site-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .footer-socials {
+        justify-content: center;       
+    }
+
+    .footer-left {
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        gap: 20px;
+    }
 }
 
 
@@ -407,7 +466,7 @@ ul, ol {
     }
 
     .content-page{
-    /*rgb(47, 255, 175); borrar solo usado para probar*/
+    /*rgb(47, 255, 175); solo usado para probar*/
         width: 100%;
         max-width: 1440px; 
         margin-inline: auto; /* Centra el bloque agregando margen igual a izquierda y derecha */
@@ -436,6 +495,16 @@ ul, ol {
         flex: 0 0 calc(33.333% - 16px);
     }  
     
+    .site-footer {
+        align-items: center;
+    }
+
+    .footer-left {
+        display: contents;
+        
+    }
 }
+
+
 
 
